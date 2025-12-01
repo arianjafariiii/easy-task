@@ -1,0 +1,22 @@
+@if(toggleNewTask){
+        <app-new-task />
+    }
+
+<section>
+    <header>
+        <h2>{{name}}'s Tasks</h2>        
+        <menu>
+            <button (click)="startNewTask()">Add Task</button>
+        </menu>
+    </header>
+    
+    <ul>
+        @for(task of userTasks; track task.id) {
+            <li>
+                <app-task [task]="task" (complete)="onCompleteTask($event)"/>
+            </li>
+        }
+        
+
+    </ul>
+</section>
