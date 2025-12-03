@@ -1,13 +1,15 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
-import { TaskType } from './taskType.model';
+import { NewTaskData, TaskType } from './taskType.model';
+import { Card } from '../../share/card/card';
 
+import { DatePipe } from '@angular/common';
 
 
 
 
 @Component({
   selector: 'app-task',
-  imports: [],
+  imports: [Card, DatePipe],
   templateUrl: './task.html',
   styleUrl: './task.css',
 })
@@ -25,4 +27,6 @@ export class Task {
   toggleAddTask() {
     this.toggleNewTask = !this.toggleNewTask;
   }
+
+  
 }

@@ -1,5 +1,5 @@
 @if(toggleNewTask){
-        <app-new-task />
+        <app-new-task [userId]="userId" (close)="onNewTaskClose()"  />
     }
 
 <section>
